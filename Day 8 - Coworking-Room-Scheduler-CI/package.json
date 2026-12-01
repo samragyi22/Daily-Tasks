@@ -1,0 +1,14 @@
+{
+  "name": "coworking-room-scheduler-ci",
+  "version": "1.0.0",
+  "description": "Day 8 — GitHub Actions CI pipeline for Coworking Room Scheduler (resource booking and overlap prevention)",
+  "main": "src/scheduler.js",
+  "scripts": {
+    "lint": "eslint src tests",
+    "test": "node --test tests/scheduler.test.js",
+    "test:fail-demo": "SIMULATE_REGRESSION=true node --test tests/scheduler.test.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.16.0"
+  }
+}

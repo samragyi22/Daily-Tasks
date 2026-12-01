@@ -1,0 +1,36 @@
+name: Day 8 - Coworking Room Scheduler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    name: Lint & Test Coworking Scheduler
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Day 8 - Coworking-Room-Scheduler-CI
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Day 8 - Coworking-Room-Scheduler-CI/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run unit & overlap tests
+        run: npm test
