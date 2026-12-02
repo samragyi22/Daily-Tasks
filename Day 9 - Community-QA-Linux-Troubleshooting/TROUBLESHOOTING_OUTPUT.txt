@@ -1,0 +1,54 @@
+=== STEP 1: Simulate a stale process holding port 3000 ===
+Started stale background listener (PID=8) on port 3000.
+
+=== STEP 2: Attempt to start Community Q&A service (expected to fail) ===
+[2026-12-02T04:32:16.075Z] [ERROR] Cannot bind Community Q&A service to port 3000: EADDRINUSE (listen EADDRINUSE: address already in use 0.0.0.0:3000)
+Service exited with status 1
+
+=== STEP 3: Inspect logs (Command 1: tail) ===
+$ tail -n 10 /var/log/community-qa/service.log
+[2026-12-02T04:32:16.075Z] [ERROR] Cannot bind Community Q&A service to port 3000: EADDRINUSE (listen EADDRINUSE: address already in use 0.0.0.0:3000)
+
+=== STEP 4: Inspect listening ports (Command 2: ss) ===
+$ ss -tulpn
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      511          0.0.0.0:3000      0.0.0.0:*    users:(("node",pid=8,fd=18))
+
+=== STEP 5: Inspect running processes (Command 3: ps) ===
+$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+qauser         1  0.0  0.0   3784  2720 ?        Ss   04:32   0:00 bash /app/run-troubleshooting-demo.sh
+qauser         8  1.8  0.4 464004 39876 ?        Sl   04:32   0:00 node -e require('http').createServer((_, r) => r.end('stale')).listen(3000, '0.0.0.0')
+qauser        25  0.0  0.0   8056  3876 ?        R    04:32   0:00 ps aux
+
+=== STEP 6: Inspect disk space (Command 4: df) ===
+$ df -h / /var/log/community-qa
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         453G   13G  417G   4% /
+overlay         453G   13G  417G   4% /
+
+=== STEP 7: Inspect file & log permissions (Command 5: ls -la) ===
+$ ls -la /app/src /var/log/community-qa
+/app/src:
+total 12
+drwxr-xr-x 1 qauser qauser 4096 Dec  2 04:32 .
+drwxr-xr-x 1 qauser qauser 4096 Dec  2 04:32 ..
+-rw-r--r-- 1 qauser qauser 1551 Dec  2 04:29 qa-service.js
+
+/var/log/community-qa:
+total 16
+drwxr-xr-x 1 qauser qauser 4096 Dec  2 04:32 .
+drwxr-xr-x 1 root   root   4096 Dec  2 04:32 ..
+-rw-r--r-- 1 qauser qauser  151 Dec  2 04:32 service.log
+
+=== STEP 8: Resolve port conflict (kill stale PID) and restart service ===
+$ kill 8
+[2026-12-02T04:32:16.098Z] [INFO] Community Q&A service listening on 0.0.0.0:3000
+
+=== STEP 9: Verify port binding, logs, and live Community Q&A endpoint ===
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      511          0.0.0.0:3000      0.0.0.0:*    users:(("node",pid=28,fd=18))
+{"status":"ok","service":"community-qa"}
+{"data":[{"id":"q-1","title":"How should we handle idempotency keys in webhook retries?","votes":14,"moderationStatus":"published","acceptedAnswerId":"a-101"}]}
+[2026-12-02T04:32:16.075Z] [ERROR] Cannot bind Community Q&A service to port 3000: EADDRINUSE (listen EADDRINUSE: address already in use 0.0.0.0:3000)
+[2026-12-02T04:32:16.098Z] [INFO] Community Q&A service listening on 0.0.0.0:3000
