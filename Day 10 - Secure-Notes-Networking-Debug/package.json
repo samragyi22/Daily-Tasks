@@ -1,0 +1,10 @@
+{
+  "name": "secure-notes-networking-debug",
+  "version": "1.0.0",
+  "description": "Day 10 — Networking & HTTP debugging (DNS, TCP/TLS, HTTP status, CORS) for Secure Notes App",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node scripts/debug-request-path.js"
+  }
+}
