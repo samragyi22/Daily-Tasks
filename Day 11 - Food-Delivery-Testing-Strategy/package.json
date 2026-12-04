@@ -1,0 +1,13 @@
+{
+  "name": "food-delivery-testing-strategy",
+  "version": "1.0.0",
+  "description": "Day 11 — Testing strategy (3 business-rule unit tests + 1 API integration test) for Food Delivery Dashboard",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
