@@ -1,0 +1,9 @@
+{
+  "name": "community-qa-security-review",
+  "version": "1.0.0",
+  "description": "Day 13 — Security review & threat model for Community Q&A platform",
+  "main": "src/qaSecureApp.js",
+  "scripts": {
+    "test": "node --test tests/security-review.test.js"
+  }
+}
