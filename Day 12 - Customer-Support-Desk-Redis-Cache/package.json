@@ -1,0 +1,14 @@
+{
+  "name": "customer-support-desk-redis-cache",
+  "version": "1.0.0",
+  "description": "Day 12 — Redis cache-aside for Customer Support Desk SLA summary endpoint",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/benchmark-and-verify.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "redis": "^4.7.0"
+  }
+}
