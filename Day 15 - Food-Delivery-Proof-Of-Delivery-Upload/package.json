@@ -1,0 +1,9 @@
+{
+  "name": "food-delivery-proof-of-delivery-upload",
+  "version": "1.0.0",
+  "description": "Day 15 — Safe Proof-of-Delivery file upload & storage for Food Delivery Dashboard",
+  "main": "src/podUploadApp.js",
+  "scripts": {
+    "test": "node --test tests/upload.test.js"
+  }
+}
