@@ -1,0 +1,8 @@
+{
+  "name": "customer-support-desk-system-design",
+  "version": "1.0.0",
+  "description": "Day 16 — Component-level system design & failure-boundary verification for Customer Support Desk",
+  "scripts": {
+    "test": "node --test tests/architecture-sim.test.js"
+  }
+}
