@@ -1,0 +1,13 @@
+{
+  "name": "secure-notes-realtime-events",
+  "version": "1.0.0",
+  "description": "Day 14 — WebSocket realtime encrypted note sync, authorization, reconnect, and stale/duplicate handling",
+  "main": "src/realtimeServer.js",
+  "scripts": {
+    "start": "node src/realtimeServer.js",
+    "test": "node --test tests/realtime.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
