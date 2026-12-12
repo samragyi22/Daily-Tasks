@@ -1,0 +1,9 @@
+{
+  "name": "coworking-room-scheduler-queue",
+  "version": "1.0.0",
+  "description": "Background job queue for Coworking Room Scheduler (door PIN & calendar invite provisioning)",
+  "main": "src/bookingQueue.js",
+  "scripts": {
+    "test": "node --test tests/queue.test.js"
+  }
+}
