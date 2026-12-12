@@ -1,0 +1,9 @@
+{
+  "name": "community-qa-prompt-engineering",
+  "version": "1.0.0",
+  "description": "Day 17 — GenAI prompt engineering workflow for Community Q&A moderation, voting, and accepted-answer triage",
+  "main": "src/moderationPrompt.js",
+  "scripts": {
+    "test": "node --test tests/prompt-workflow.test.js"
+  }
+}
