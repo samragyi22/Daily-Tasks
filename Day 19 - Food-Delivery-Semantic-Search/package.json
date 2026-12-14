@@ -1,0 +1,9 @@
+{
+  "name": "food-delivery-semantic-search",
+  "version": "1.0.0",
+  "description": "Day 19 — Embeddings & semantic search for Food Delivery Dashboard (order status & ETA updates)",
+  "main": "src/semanticSearch.js",
+  "scripts": {
+    "test": "node --test tests/semantic-search.test.js"
+  }
+}
