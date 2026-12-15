@@ -1,0 +1,9 @@
+{
+  "name": "customer-support-desk-rag",
+  "version": "1.0.0",
+  "description": "Day 20 — Mini RAG pipeline over Customer Support Desk docs (priority, assignment, SLA tracking)",
+  "main": "src/ragPipeline.js",
+  "scripts": {
+    "test": "node --test tests/rag.test.js"
+  }
+}
