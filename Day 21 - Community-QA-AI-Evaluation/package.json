@@ -1,0 +1,9 @@
+{
+  "name": "community-qa-ai-evaluation",
+  "version": "1.0.0",
+  "description": "Day 21 — 10-case AI evaluation & hallucination check for Community Q&A platform",
+  "main": "src/evaluator.js",
+  "scripts": {
+    "test": "node --test tests/eval.test.js"
+  }
+}
