@@ -1,0 +1,9 @@
+{
+  "name": "secure-notes-observability",
+  "version": "1.0.0",
+  "description": "Day 22 — Structured logging, 3 key metrics, correlation ID, and alerting for Secure Notes App",
+  "main": "src/observableNotesApp.js",
+  "scripts": {
+    "test": "node --test tests/observability.test.js"
+  }
+}
